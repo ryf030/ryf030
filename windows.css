@@ -1,0 +1,80 @@
+/* Each casement is projected onto its own four painted jambs. */
+#casements{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.reading #casements,[data-view=forest] #casements{display:none}
+#casements button{
+  position:absolute;left:0;top:0;width:246px;height:338px;transform-origin:0 0;pointer-events:auto;
+  touch-action:none;overflow:hidden;background:var(--valley) var(--sight) 50% / cover no-repeat;
+  box-shadow:inset 0 0 0 4px #6e390e,inset 0 0 30px #3723058f;
+}
+#casements .desk-view{
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 95%,13% 94%,21% 92%,18% 88%,12% 84%,3% 81%,0 81%)
+}
+#casements button:focus-visible{outline:none;box-shadow:inset 0 0 15px 5px #fff194}
+#casements .glass{perspective:580px;position:absolute;inset:0}
+#casements .night-view{position:absolute;inset:0;background:var(--valley-night) var(--sight) 50% / cover no-repeat;opacity:0;transition:opacity .85s}
+.night #casements .night-view{opacity:1}
+/* Day and night occupy one half each. Bleed a few pixels past the jambs. */
+#casements button.pair,#casements .pair .night-view{background-size:auto 203%}
+#casements button.pair{background-position-y:.4%}
+#casements .pair .night-view{background-position-y:99.6%}
+.night #casements .desk-view .night-view{background-size:317% auto;background-position-y:97%}
+#casements .panes{
+  position:absolute;left:0;top:0;width:50%;height:100%;
+  transform-origin:0% 50%;border:9px solid #ac541e;
+  background:
+    linear-gradient(119deg,transparent 12%,#fffdcb61 12% 16%,transparent 16% 18%,#fff8d75c 18% 20%,transparent 20% 63%,#fffad138 63% 66%,transparent 66%),
+    linear-gradient(161deg,#d1ebaf38,#19462242 85%);
+  box-shadow:0 0 0 2px #713816,inset 0 0 0 2px #702d10,inset 0 0 0 4px #ffcc51bf,inset 0 0 18px #2713048a;
+  transition:transform .92s cubic-bezier(.23,.69,.18,1),filter .2s;
+}
+#casements .panes:last-child{left:50%;transform-origin:100% 50%;transition-delay:.075s}
+#casements .panes::before,#casements .panes::after{
+  content:"";position:absolute;left:-5px;right:-6px;top:32%;height:9px;
+  background:linear-gradient(#703c19,#ffbf50 19%,#c7762f 46%,#924216 77%,#61331b);
+  box-shadow:0 1px 3px #211e0f99
+}
+#casements .panes::after{top:65%}
+#casements .glass b{
+  position:absolute;width:13px;height:27px;right:-10px;top:48%;border-radius:45%;
+  background:radial-gradient(ellipse at 35% 27%,#ffffae,#e2a32c 31%,#7f5310 64%,#472409);
+  box-shadow:0 0 0 2px #5c370f,1px 3px 6px #5b2f18af;
+}
+#casements .night-view,.glass,.panes,.panes b{pointer-events:none}
+#casements .panes:last-child b{right:auto;left:-10px}
+#casements button:hover .panes{filter:brightness(1.12)}
+#casements button[aria-pressed=true] .panes{transform:rotateY(72deg)}
+#casements button[aria-pressed=true] .panes:last-child{transform:rotateY(-72deg)}
+#casements button[aria-pressed=false]::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(100deg,#d2eca53d,#f5f29442 63%,#fff3bd22);
+  box-shadow:inset 0 0 26px #42250c96;pointer-events:none
+}
+.night #casements .panes{border-color:#764020;filter:brightness(.74)}
+.night #casements button[aria-pressed=false]::after{background:#28477947}
+.look{animation:appear-at-window .5s .35s both}
+@keyframes appear-at-window{from{opacity:0}to{opacity:1}}
+#outlook{
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  border:0;border-radius:0;background:#172d18;padding:0;margin:0;overflow:hidden;
+  transform-origin:var(--from,50% 50%);animation:look-from-window .59s cubic-bezier(.22,.67,.15,1);
+  --sill:clamp(13px,2.2vmin,32px)
+}
+@keyframes look-from-window{from{opacity:0;transform:scale(.34)}}
+#outlook canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#outlook canvas:active{cursor:grabbing}
+#outlook .sill{position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 3px #4c2c15,inset 0 0 0 6px #cb8238,inset 0 0 0 var(--sill) #80441b,
+  inset 0 0 0 calc(var(--sill) + 2px) #ffc466,inset 0 0 0 calc(var(--sill) + 5px) #492e16,
+  inset 0 0 60px 12px #382413cc
+}
+#outlook .sill::before,#outlook .sill::after{
+  content:"";position:absolute;left:0;bottom:0;width:100%;height:calc(var(--sill) * 1.45);
+  background:linear-gradient(to bottom,#45230e,#daa657 8%,#f4bd69 13%,#d28838 40%,#a76423 62%,#512d0d 67%,#90501d);
+  box-shadow:0 -6px 18px #43301e40
+}
+#outlook .sill::after{top:0;bottom:auto;transform:rotate(180deg);height:calc(var(--sill) * 1.08)}
+.night #outlook .sill{filter:brightness(.54) saturate(.75)}
+#leaveWindow{
+  position:absolute;top:max(env(safe-area-inset-top),5vmin);right:5vmin;border:1.5px solid #fff1bb;
+  color:#fffde8;background:#163215cc;display:grid;place-items:center;
+  border-radius:50%;box-shadow:0 2px 9px #39311077;width:45px;height:45px
+}

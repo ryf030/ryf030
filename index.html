@@ -1,332 +1,132 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add('js');</script>
-    <title>任一凡的个人网站</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173b20">
+  <title>任一凡的森林展厅</title>
+  <meta name="description" content="沿木桥走进任一凡的森林展厅。逛逛项目展墙，翻阅知识库和窗边的随笔。">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="art/forest.webp" as="image" media="(min-aspect-ratio:4/5)">
+  <link rel="preload" href="art/portrait.webp" as="image" media="(max-aspect-ratio:4/5)">
+  <link rel="stylesheet" href="forest.css">
+  <link rel="stylesheet" href="windows.css">
+  <link rel="stylesheet" href="cabinet.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="journal.css">
 </head>
-<body>
-    <header class="site-header">
-        <nav class="site-nav" aria-label="页面导航">
-            <a href="#hero">首页</a>
-            <a href="#identities">身份</a>
-            <a href="#career">履历</a>
-            <a href="#knowledge">知识</a>
-        </nav>
-    </header>
-
-    <main>
-        <!-- 1. 首屏：左图右文 -->
-        <section id="hero" class="hero" aria-label="首页">
-            <div class="hero-inner">
-                <div class="hero-photo">
-                    <img src="img/ryf030.jpg" alt="任一凡">
-                </div>
-                <div class="hero-text">
-                    <h1 class="hero-title">你好，我是任一凡</h1>
-                    <p class="hero-sub">：</p>
-                    <p class="hero-sub">欢迎来到我的个人空间</p>
-                    <p class="hero-roles">我是一名建筑师，产品经理，自媒体博主</p>
-                    <div class="hero-chat">
-                        <button type="button" id="ai-chat-button" class="hero-chat-btn">
-                            <i class="bi bi-chat-dots" aria-hidden="true"></i>
-                            <span>与我对话</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. 四种身份：四卡片 -->
-        <section id="identities" class="section section-identities">
-            <h2 class="section-title reveal">我的<strong>身份</strong></h2>
-            <div class="identity-grid">
-                <article class="identity-card reveal">
-                    <h3>建筑师</h3>
-                    <div class="identity-card-photo">
-                        <img src="img3/建筑师.jpg" alt="建筑师">
-                    </div>
-                    <p>天大建筑学士，清华建筑硕士</p>
-                    <p>专业第一保研</p>
-                    <p>十余项校园荣誉，五次国际竞赛获奖</p>
-                </article>
-                <article class="identity-card reveal">
-                    <h3>产品经理</h3>
-                    <div class="identity-card-photo">
-                        <img src="img3/产品经理.jpg" alt="产品经理">
-                    </div>
-                    <p>四段AI产品实习</p>
-                    <p>理想汽车-字节跳动-美团-猿辅导</p>
-                    <p>清华大学信息服务中心产品负责人</p>
-                </article>
-                <article class="identity-card reveal">
-                    <h3>自媒体博主</h3>
-                    <div class="identity-card-photo">
-                        <img src="img3/自媒体博主.jpg" alt="自媒体博主">
-                    </div>
-                    <p>小红书4500+粉丝，2.5w+获赞</p>
-                    <p>设计、产品、求职、AI内容向输出</p>
-                    <p>知识分享IP，商业化运营收入1w+</p>
-                </article>
-        </section>
-
-        <!-- 3. 职业履历：极简时间轴 -->
-        <section id="career" class="section section-career">
-            <h2 class="section-title reveal">职业<strong>履历</strong></h2>
-            <p class="section-lead reveal">从洞察真实需求出发，以创造性工作为径，将价值深植于业务与用户之中。</p>
-            <ol class="timeline" id="career-timeline">
-                <li class="timeline-item timeline-item--interactive reveal" tabindex="0" role="button" data-career-id="yuanfudao" aria-label="查看猿辅导履历详情">
-                    <span class="timeline-date">2026.03 — 2026.05</span>
-                    <div class="timeline-body">
-                        <h3>猿辅导 · 飞象星球 · AI产品经理</h3>
-                        <p>AI学练机产品设计（0-1）</p>
-                        <p>Agent体系设计与搭建</p>
-                    </div>
-                </li>
-                <li class="timeline-item timeline-item--interactive reveal" tabindex="0" role="button" data-career-id="meituan" aria-label="查看美团履历详情">
-                    <span class="timeline-date">2025.12 — 2026.03</span>
-                    <div class="timeline-body">
-                        <h3>美团 · 首页搜索 · 策略产品经理</h3>
-                        <p>搜索策略：量化评估框架与问题解决机制</p>
-                        <p>搜索策略：春节投放词条效果优化</p>
-                    </div>
-                </li>
-                <li class="timeline-item timeline-item--interactive reveal" tabindex="0" role="button" data-career-id="bytedance" aria-label="查看字节跳动履历详情">
-                    <span class="timeline-date">2025.05 — 2025.08</span>
-                    <div class="timeline-body">
-                        <h3>字节跳动 · 内容质量中心 · AI 产品经理</h3>
-                        <p>业务提效：AIGC 部门内部产品化解决方案</p>
-                        <p>算法共建：AIGC 图像审核模型全链路优化</p>
-                    </div>
-                </li>
-                <li class="timeline-item timeline-item--interactive reveal" tabindex="0" role="button" data-career-id="lixiang" aria-label="查看理想汽车履历详情">
-                    <span class="timeline-date">2024.12 — 2025.04</span>
-                    <div class="timeline-body">
-                        <h3>理想汽车 · IT 部门 · 产品经理</h3>
-                        <p>平台设计：配接任务管理系统建设</p>
-                        <p>数据基建：产研部门数据效能建设</p>
-                    </div>
-                </li>
-                <li class="timeline-item timeline-item--interactive reveal" tabindex="0" role="button" data-career-id="meta" aria-label="查看秘塔 AI 履历详情">
-                    <span class="timeline-date">2024.10 — 2025.12</span>
-                    <div class="timeline-body">
-                        <h3>秘塔 AI 搜索 · 产品部 · 产品运营</h3>
-                        <p>产品设计：秘塔AI学习训练营活动策划</p>
-                        <p>产品运营：专题模块知识库内容运营</p>
-                    </div>
-                </li>
-                <li class="timeline-item timeline-item--interactive reveal" tabindex="0" role="button" data-career-id="qiji" aria-label="查看奇绩创坛履历详情">
-                    <span class="timeline-date">2024.01 — 2024.03</span>
-                    <div class="timeline-body">
-                        <h3>奇绩创坛 · 行业研究</h3>
-                        <p>行业研究：10+ 份科技行业研究报告，20+ 份用户访谈报告，6 位创始人被投，3000w+ 投资款。</p>
-                    </div>
-                </li>
-            </ol>
-        </section>
-
-        <!-- 4. 三块知识：三条横向滑动小方卡 -->
-        <section id="knowledge" class="section section-knowledge">
-            <h2 class="section-title reveal">知识<strong>沉淀</strong></h2>
-
-            <div class="knowledge-block">
-                <h3 class="knowledge-heading reveal">产品知识</h3>
-                <p class="knowledge-desc reveal">以「定义问题—解决问题」为核心，剖析产品在功能与策略上的双重做功。</p>
-                <div class="scroll-strip">
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=OtHAdYIUyoegxzxJEsoc4KmrnYc&blockType=whiteboard&blockToken=BnACwQx65hV3HUbEEo3cxdtQnyg#OtHAdYIUyoegxzxJEsoc4KmrnYc">
-                        <div class="card-image"><img src="img2/产品知识/产品成长地图.jpg" alt="产品成长地图"></div>
-                        <div class="card-title">产品成长地图</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=QahDd6bfjoLSipx30iRc1e3fnic&blockType=whiteboard&blockToken=N0hGwNc5Qh5MyAbb8rlcXDKcn4c#QahDd6bfjoLSipx30iRc1e3fnic">
-                        <div class="card-image"><img src="img2/产品知识/产品核心基础.jpg" alt="产品核心基础"></div>
-                        <div class="card-title">产品核心基础</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=UAG0d1zzeovJn9x7lV3cFbJgnGe&blockType=whiteboard&blockToken=InDAwDvAIhI49xbYyAjc68OtnMf#UAG0d1zzeovJn9x7lV3cFbJgnGe">
-                        <div class="card-image"><img src="img2/产品知识/策略产品概述.jpg" alt="策略产品概述"></div>
-                        <div class="card-title">策略产品概述</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=Wli3dJsQZofVdCx39lxcGpjInNc&blockType=whiteboard&blockToken=CrJUwCY13hpmHsbDJXscYmb3n2g#Wli3dJsQZofVdCx39lxcGpjInNc">
-                        <div class="card-image"><img src="img2/产品知识/搜索策略产品.jpg" alt="搜索策略产品"></div>
-                        <div class="card-title">搜索策略产品</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=V2oNdgN0JoERzoxA2mmcLLeAnog&blockType=whiteboard&blockToken=CQOXwr3J1hEhEXbEI0Sc3HBTnJh#V2oNdgN0JoERzoxA2mmcLLeAnog">
-                        <div class="card-image"><img src="img2/产品知识/推荐策略产品.jpg" alt="推荐策略产品"></div>
-                        <div class="card-title">推荐策略产品</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=Msn1d6scdowitUxaKXUcAP0TnBe&blockType=whiteboard&blockToken=KufTwdg9FhTclhbCxpLcgYEhnSg#Msn1d6scdowitUxaKXUcAP0TnBe">
-                        <div class="card-image"><img src="img2/产品知识/广告策略产品.jpg" alt="广告策略产品"></div>
-                        <div class="card-title">广告策略产品</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="knowledge-block">
-                <h3 class="knowledge-heading reveal">技术底蕴</h3>
-                <p class="knowledge-desc reveal">与研发深度协作的技术理解力，及用工具快速验证与迭代原型的执行力。</p>
-                <div class="scroll-strip">
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=B0YSd3KXnoJl2ixbC7dcIdAEnKf&blockType=whiteboard&blockToken=DZB1wI2myh21Tzbr0PAcKjMrnaf#B0YSd3KXnoJl2ixbC7dcIdAEnKf">
-                        <div class="card-image"><img src="img2/技术底蕴/python-数据类型.jpg" alt="python-数据类型"></div>
-                        <div class="card-title">python-数据类型</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=GHxbdQXoZoFmZUxYxUycDMBAnve&blockType=whiteboard&blockToken=WHknwTwrOhUYTybmUcGc9Ig3nic#GHxbdQXoZoFmZUxYxUycDMBAnve">
-                        <div class="card-image"><img src="img2/技术底蕴/python-公共操作.jpg" alt="python-公共操作"></div>
-                        <div class="card-title">python-公共操作</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=MtDUd1p3Oo0Yd4xYDMCczsWWnng&blockType=whiteboard&blockToken=Td0JwnI1MhMF2vb0rzmcjRAnnIb#MtDUd1p3Oo0Yd4xYDMCczsWWnng">
-                        <div class="card-image"><img src="img2/技术底蕴/python-函数.jpg" alt="python-函数"></div>
-                        <div class="card-title">python-函数</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=Yx3adfQ3Ro0m4oxqVZPcm4Plnff&blockType=whiteboard&blockToken=ZODUwsTeghSgytbADbccrpNxnPa#Yx3adfQ3Ro0m4oxqVZPcm4Plnff">
-                        <div class="card-image"><img src="img2/技术底蕴/python-常用命令.jpg" alt="python-常用命令"></div>
-                        <div class="card-title">python-常用命令</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=NqbBdBiQQowJolxXa8ycSRT4nHf&blockType=whiteboard&blockToken=Fxotwrkgkh3Wu0bdZRrcLcmFnGe#NqbBdBiQQowJolxXa8ycSRT4nHf">
-                        <div class="card-image"><img src="img2/技术底蕴/sql-数据查询.jpg" alt="sql-数据查询"></div>
-                        <div class="card-title">sql-数据查询</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=Yxz7dVQn5oHEydxFIU9cp1M6nug&blockType=whiteboard&blockToken=TjqPwoTPxhPQadbIgJmcxzu8nyh#Yxz7dVQn5oHEydxFIU9cp1M6nug">
-                        <div class="card-image"><img src="img2/技术底蕴/pandas-数据处理.jpg" alt="pandas-数据处理"></div>
-                        <div class="card-title">pandas-数据处理</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=XXp5dwrIqoo9SvxWGNEcLUvPnZb&blockType=whiteboard&blockToken=Co8Jw5pd5hhaSWb4PMQcB2T8nNB#XXp5dwrIqoo9SvxWGNEcLUvPnZb">
-                        <div class="card-image"><img src="img2/技术底蕴/scikitlearn-机器学习.jpg" alt="Scikitlearn-机器学习"></div>
-                        <div class="card-title">Scikitlearn-机器学习</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/NbWEdHbQWo2NXixaAric4RIInwb?openbrd=1&doc_app_id=501&blockId=H6ROdSwDEoQfJ5xKhv7cA9zinhb&blockType=whiteboard&blockToken=J50lw5E59hFd2Bb9U2Zc54Iynne#H6ROdSwDEoQfJ5xKhv7cA9zinhb">
-                        <div class="card-image"><img src="img2/技术底蕴/pytorch-深度学习.jpg" alt="pytorch-深度学习"></div>
-                        <div class="card-title">pytorch-深度学习</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="knowledge-block">
-                <h3 class="knowledge-heading reveal">AI 大模型</h3>
-                <p class="knowledge-desc reveal">理解大模型能力边界与优化手段，探索人机协同的最佳实践与产品范式。</p>
-                <div class="scroll-strip">
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=CerPdtauqoJs7Sx8SxLcSlrxnuh&blockType=whiteboard&blockToken=EEZGwlQ4YhBwl6bfl0lcWRlintg#CerPdtauqoJs7Sx8SxLcSlrxnuh">
-                        <div class="card-image"><img src="img2/AI大模型/算法.jpg" alt="算法"></div>
-                        <div class="card-title">算法</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=IyrKdBuHsoPLroxZU9ecaEsanii&blockType=whiteboard&blockToken=SJAawz1JehW2j8bId8gcOyNgnkc#IyrKdBuHsoPLroxZU9ecaEsanii">
-                        <div class="card-image"><img src="img2/AI大模型/机器学习.jpg" alt="机器学习"></div>
-                        <div class="card-title">机器学习</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=S9stdPdkYo8iYpx5m9zcnqLInId&blockType=whiteboard&blockToken=Wv5dwgrVrhPEwAbQuDPczc5knac#S9stdPdkYo8iYpx5m9zcnqLInId">
-                        <div class="card-image"><img src="img2/AI大模型/神经网络.jpg" alt="神经网络"></div>
-                        <div class="card-title">神经网络</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=OU1xdo562owJdQx9NpJchgrNnld&blockType=whiteboard&blockToken=N3OnwkpB1hbWPQbuPemcm2EGnwb#OU1xdo562owJdQx9NpJchgrNnld">
-                        <div class="card-image"><img src="img2/AI大模型/Tansformer模型.jpg" alt="Transformer模型"></div>
-                        <div class="card-title">Transformer模型</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=S9P5dl3MJo6UvXx5U5jcwfHlnKd&blockType=whiteboard&blockToken=WJwAw3cJlhedxibW2mycnstnnic#S9P5dl3MJo6UvXx5U5jcwfHlnKd">
-                        <div class="card-image"><img src="img2/AI大模型/自然语言处理.jpg" alt="自然语言处理"></div>
-                        <div class="card-title">自然语言处理（NLP）</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=QMKCdmCR3oa2xJxPR7yc8Zgpnqw&blockType=whiteboard&blockToken=PTW6w6MSihdTQTbcFZhc2rj6nRg#QMKCdmCR3oa2xJxPR7yc8Zgpnqw">
-                        <div class="card-image"><img src="img2/AI大模型/计算机视觉.jpg" alt="计算机视觉"></div>
-                        <div class="card-title">计算机视觉（CV）</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=XNQWd9s5foLuXkxtXOxcOP8EnDg&blockType=whiteboard&blockToken=WUSFwIVa3hqNdlboYnycgIQEnyb#XNQWd9s5foLuXkxtXOxcOP8EnDg">
-                        <div class="card-image"><img src="img2/AI大模型/多模态大模型.jpg" alt="多模态大模型"></div>
-                        <div class="card-title">多模态大模型</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=KdGfd30HGoeqfZxCWopcUGnpnZf&blockType=whiteboard&blockToken=P0j0wmGeihIrqXbqxJIc7rF4nxd#KdGfd30HGoeqfZxCWopcUGnpnZf">
-                        <div class="card-image"><img src="img2/AI大模型/常用大模型.jpg" alt="常用大模型"></div>
-                        <div class="card-title">常用大模型</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=VRCNdU6ACoBUf0x5XercHzIHnGl&blockType=whiteboard&blockToken=FxczwOVDphOoPobOAuPcwwQrnWc#VRCNdU6ACoBUf0x5XercHzIHnGl">
-                        <div class="card-image"><img src="img2/AI大模型/提示工程.jpg" alt="提示工程"></div>
-                        <div class="card-title">提示工程</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=GoGsdlp59or1oNxPbrJcx5RnnBh&blockType=whiteboard&blockToken=Ls4gwZBdQh8Q6hbc3Aac5KY6nDd#GoGsdlp59or1oNxPbrJcx5RnnBh">
-                        <div class="card-image"><img src="img2/AI大模型/检索增强生成.jpg" alt="检索增强生成"></div>
-                        <div class="card-title">检索增强生成（RAG）</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=UiO0dveLtoptNvxSHrrc7a73n3g&blockType=whiteboard&blockToken=Ul24w6B21heFW9bLZHyc0GZXnig#UiO0dveLtoptNvxSHrrc7a73n3g">
-                        <div class="card-image"><img src="img2/AI大模型/Agent智能体.jpg" alt="Agent智能体"></div>
-                        <div class="card-title">Agent智能体</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=HVHgdb6Gfo8YP0xdKDncvuPnnGc&blockType=whiteboard&blockToken=Ea9nwACZ7hvZOebQvubcLVORnzf#HVHgdb6Gfo8YP0xdKDncvuPnnGc">
-                        <div class="card-image"><img src="img2/AI大模型/模型微调.jpg" alt="模型微调"></div>
-                        <div class="card-title">模型微调（FT）</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=ZOBMdRqwqoARhDxzx6Fccqg8njh&blockType=whiteboard&blockToken=KR9BwzSSKhkjOGbOwCMcoi6rnLg#ZOBMdRqwqoARhDxzx6Fccqg8njh">
-                        <div class="card-image"><img src="img2/AI大模型/人类反馈强化学习.jpg" alt="人类反馈强化学习"></div>
-                        <div class="card-title">人类反馈强化学习（RLHF）</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=LmNHdQqFmojjsmxIICqcZUYgnAg&blockType=whiteboard&blockToken=YNT6wvmv6hAdAubtaZkcF7xbnXg#LmNHdQqFmojjsmxIICqcZUYgnAg">
-                        <div class="card-image"><img src="img2/AI大模型/模型评测.jpg" alt="模型评测"></div>
-                        <div class="card-title">模型评测</div>
-                    </div>
-                    <div class="card reveal" data-url="https://qcnlerzhbvtc.feishu.cn/docx/MjEgdkCt3onrvWxqOX9cPWtenmf?openbrd=1&doc_app_id=501&blockId=S3wFdjqh0oR1USxW3kEcsFalnuq&blockType=whiteboard&blockToken=IUpqw9h8OhQvgTbF4Nic4ZP6nlq#S3wFdjqh0oR1USxW3kEcsFalnuq">
-                        <div class="card-image"><img src="img2/AI大模型/Agent智能体.jpg" alt="模型评测"></div>
-                        <div class="card-title">harness</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <footer class="site-footer reveal">
-            <p>地址：北京市海淀区清华大学学生公寓32号楼</p>
-            <p class="footer-contact">
-                <span>ryf030</span>
-                <a href="mailto:1075101530@qq.com">1075101530@qq.com</a>
-                <a href="tel:15935183788">15935183788</a>
-            </p>
-        </footer>
-    </main>
-
-    <script src="script.js"></script>
-
-    <div id="web-preview-modal" class="web-preview-modal">
-        <div class="web-preview-modal-content">
-            <button type="button" id="web-preview-close" class="web-preview-close" aria-label="关闭">&times;</button>
-            <div class="web-preview-body">
-                <iframe id="web-preview-iframe" src="" title="文档预览"></iframe>
-            </div>
-        </div>
-    </div>
-
-    <!-- 职业履历详情（默认与列表一致，可在 script 中扩展 careerDetailOverrides） -->
-    <div id="career-detail-modal" class="career-detail-modal" aria-hidden="true">
-        <div class="career-detail-panel" role="dialog" aria-modal="true" aria-labelledby="career-detail-title">
-            <button type="button" class="career-detail-close" id="career-detail-close" aria-label="关闭">
-                <i class="bi bi-x-lg" aria-hidden="true"></i>
-            </button>
-            <p class="career-detail-meta" id="career-detail-date"></p>
-            <h3 id="career-detail-title" class="career-detail-heading"></h3>
-            <div class="career-detail-body" id="career-detail-body"></div>
-        </div>
-    </div>
-
-    <div id="ai-chat-container" class="ai-chat-container" aria-hidden="true">
-        <div class="ai-chat-window" role="dialog" aria-labelledby="ai-chat-title" aria-modal="true">
-            <header class="ai-chat-header">
-                <div class="ai-chat-header-text">
-                    <h2 id="ai-chat-title">与我对话</h2>
-                </div>
-                <button type="button" id="ai-chat-close" class="ai-chat-close" aria-label="关闭">
-                    <i class="bi bi-x-lg"></i>
-                </button>
-            </header>
-            <div id="ai-chat-body" class="ai-chat-body">
-                <div class="ai-message">
-                    <div class="message-content">
-                        <p>你好！我是任一凡，欢迎和我交流！</p>
-                    </div>
-                </div>
-            </div>
-            <footer class="ai-chat-footer">
-                <input type="text" id="ai-chat-input" class="ai-chat-input" placeholder="输入问题，按 Enter 发送" autocomplete="off">
-                <button type="button" id="ai-chat-send" class="ai-chat-send" aria-label="发送">
-                    <i class="bi bi-arrow-up" aria-hidden="true"></i>
-                </button>
-            </footer>
-        </div>
-    </div>
+<body data-view="forest">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="exit" viewBox="0 0 24 24"><path d="M4 21V3h14v18M4 3l10 3v16L4 21m7-8v1M2 21h20"/></symbol>
+ <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 16.2 2.3-6.1 6.1-2.3-2.3 6.1z"/></symbol>
+ <symbol id="turn" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="7" width="13" height="14" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h10"/></symbol>
+</defs>
+</svg>
+<main id="world">
+  <div id="view" tabindex="0" aria-label="森林展厅，进入后拖动环顾，点地面行走，方向键转向和移动"></div>
+  <div id="casements"></div>
+  <canvas id="air" aria-hidden="true"></canvas>
+  <div id="vignette"></div>
+  <div id="objects">
+    <button class="glint" id="enter" data-action="room" aria-label="进入展厅" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V3h13v18H5v-6m-3-3h11M9 8l4 4-4 4m6-10h.5"/></svg></button>
+    <button class="glint" id="books" data-action="library" aria-label="知识书柜" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14M6 9l2 .2m8 0 2-.2"/></svg></button>
+    <button class="glint" id="wall" data-action="projects" aria-label="工作履历墙" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m3 18 5-4 3 2 5-6 6 6"/></svg></button>
+    <button class="glint" id="writing" data-action="journal" aria-label="文字随笔书桌" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 15 9m-9 9C5 11 8 4 21 3c0 5-1 8-3 10l-5 1 2 1c-3 2-5 3-9 3Z"/></svg></button>
+    <button class="glint" id="wayout" data-action="forest" aria-label="走出展厅" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H4v16h8m-2-8h11m-5-5 5 5-5 5"/></svg></button>
+    <template id="lookTemplate"><button class="glint look" aria-haspopup="dialog" aria-label="走近窗口看风景" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><circle cx="12" cy="12" r="2.5"/></svg></button></template>
+    <button id="chime" data-action="chime" aria-label="轻触风铃" hidden></button>
+    <button id="yifan" data-action="hello" aria-label="和坐在长凳上的任一凡打招呼，查看联系方式" aria-haspopup="dialog" hidden><span class="reader" aria-hidden="true"></span></button>
+    <span id="greeting" role="status" hidden>嗨，我是一凡！</span>
+  </div>
+  <button id="cat" aria-label="摸摸橘猫"></button>
+  <span id="foot" aria-hidden="true"></span>
+</main>
+<button id="light" type="button" aria-label="拉灯绳，切换到夜晚" aria-pressed="false">
+  <span class="cord-drop" aria-hidden="true">
+    <span class="braid"></span>
+    <svg viewBox="0 0 44 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="patina">
+          <stop stop-color="#613411"/><stop offset=".14" stop-color="#b27424"/><stop offset=".32" stop-color="#ffe195"/>
+          <stop offset=".42" stop-color="#fff1b4"/><stop offset=".63" stop-color="#dda441"/><stop offset=".87" stop-color="#92551f"/><stop offset="1" stop-color="#e6ac50"/>
+        </linearGradient>
+        <radialGradient id="jade" cx="32%" cy="23%" r="79%">
+          <stop stop-color="#a3ba6a"/><stop offset=".24" stop-color="#648146"/><stop offset=".72" stop-color="#334f30"/><stop offset="1" stop-color="#142e26"/>
+        </radialGradient>
+        <radialGradient id="honey" cx="43%" cy="40%" r="59%">
+          <stop stop-color="#ffffd2"/><stop offset=".5" stop-color="#ffd970"/><stop offset="1" stop-color="#b76a1a"/>
+        </radialGradient>
+      </defs>
+      <g fill="url(#patina)" stroke="#543113" stroke-width="1.3" stroke-linejoin="round">
+        <path d="M17 4Q22 1 27 4L26 12H18Z"/>
+        <path d="M16 10Q22 12 28 10L31 19H13Z"/>
+        <path d="M16 53Q22 51 28 53L25 62Q22 66 19 62Z"/>
+        <path d="M13 17Q22 14 31 17C32 26 40 32 39 42Q37 58 22 58Q7 58 5 42C4 32 12 26 13 17Z"/>
+        <path d="M12 14Q22 12 32 14L33 18Q22 16 11 18Z"/>
+      </g>
+      <path d="M13 20Q22 18 31 20C32 26 39 34 37 43Q35 55 22 55Q9 55 7 43C5 34 12 26 13 20Z" fill="url(#jade)" class="enamel" stroke="#744719"/>
+      <path d="M15 22Q8 35 10 39M14 15L21 14.6M10 50Q14 56 21 56" stroke="#fffbd0" opacity=".8" stroke-linecap="round" stroke-width="1.5"/>
+      <path d="M22 27a10.4 10.4 0 1 0 10 15Q24 44 21 37T22 27Z M28 26l1.4 4.2 3.6 1.3-3.6 1.3L28 37l-1.4-4.2-3.6-1.3 3.6-1.3Z" class="starlight" fill="#fff3ae"/>
+      <g class="sunrise" stroke="#88400d" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="22" cy="38" r="6.1"/>
+        <path d="M22 26v3m0 18v3M10 38h3m18 0h3M13.6 29.6l2.1 2.1m12.6 12.6 2.1 2.1M13.6 46.4l2.1-2.1m12.6-12.6 2.1-2.1"/>
+      </g>
+    </svg>
+  </span>
+</button>
+<div id="shade"></div>
+<div id="read" role="region" aria-label="展品详情" hidden></div>
+<header>
+  <div id="shelfName"><span>知识书柜</span><small></small></div>
+  <button id="back" class="tagBtn" data-to="room"><svg class="icon"><use href="#close"/></svg><span>返回展厅</span></button>
+</header>
+<footer>
+  <button id="compassBtn" class="round" aria-label="漫游工具" aria-expanded="false" aria-controls="tools"><svg class="icon"><use href="#compass"/></svg></button>
+  <div id="tools" hidden>
+    <button id="outside" class="round" data-to="forest" title="回到森林" aria-label="回到森林"><svg class="icon"><use href="#exit"/></svg></button>
+    <button id="reset" class="round" title="回到入口视角" aria-label="回到入口视角"><svg class="icon"><use href="#turn"/></svg></button>
+  </div>
+</footer>
+<dialog id="outlook" aria-label="窗外的风景">
+  <canvas aria-label="左右拖动欣赏窗景，轻点画面与风景互动"></canvas>
+  <div class="sill"></div>
+  <button type="button" id="leaveWindow" aria-label="退回屋内"><svg class="icon"><use href="#close"/></svg></button>
+</dialog>
+<dialog id="pop" aria-label="联系我">
+ <button class="round" id="dismiss" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+ <div id="address">
+  <div class="calling"><i aria-hidden="true"></i><h2>你好，我是任一凡。</h2></div>
+  <p>很高兴你来小屋做客。想聊聊建筑、AI 产品，或是你正在做的事，欢迎给我写信。</p>
+  <div class="addr"><a href="mailto:1075101530@qq.com">1075101530@qq.com</a><button id="copyEmail" aria-label="复制邮箱"><svg class="icon"><use href="#copy"/></svg></button></div>
+  <span id="status" role="status"></span>
+ </div>
+</dialog>
+<script src="three.min.js"></script>
+<script src="cat.js"></script>
+<script src="forest-sound.js"></script>
+<script src="catalogue.js"></script>
+<script src="d3-hierarchy.min.js"></script>
+<script src="knowledge-boards.js"></script>
+<script src="gallery-guides.js"></script>
+<script src="atlas-table.js"></script>
+<script src="atlas.js"></script>
+<script src="map-reader.js"></script>
+<script src="cabinet.js"></script>
+<script src="work-records.js"></script>
+<script src="work-stamps.js"></script>
+<script src="projects.js"></script>
+<script src="journal-text.js"></script>
+<script src="journal.js"></script>
+<script src="space.js"></script>
+<script src="chime.js"></script>
+<script src="pull-cord.js"></script>
+<script src="life.js"></script>
+<script src="props.js"></script>
+<script src="windows.js"></script>
+<script src="forest.js"></script>
 </body>
 </html>

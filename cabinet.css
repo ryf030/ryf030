@@ -1,0 +1,159 @@
+/* The cabinet fills the alcove. Each shelf rests on a depicted board in cabinet.webp. */
+#shelfName{display:none}
+body[data-view=library] #shade{background:linear-gradient(#02180791,transparent 32%),#1d27169c;backdrop-filter:blur(5px)}
+[data-view=library]:not(.bc-reader):not(.busy) #shelfName{display:flex;align-items:center;gap:16px;position:absolute;left:50%;transform:translateX(-50%);font:600 clamp(21px,1.94vw,38px)/1.2 var(--serif);letter-spacing:.13em;white-space:nowrap}
+#shelfName small{font:500 15px var(--serif);letter-spacing:.08em;color:#ffefc7}
+.reading #back:hover{color:#fff7cf;background:#354c19;box-shadow:0 0 9px #ffd27180}
+[data-view=library] #read{top:max(11%,calc(68px + env(safe-area-inset-top)));bottom:0;height:auto;animation:none}
+[data-view=library] header{top:max(2.9vh,env(safe-area-inset-top))}
+.bc-space,.bc-desk{position:absolute;inset:0}
+.bc-space{
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+  padding:1.305dvh 0 max(3dvh,env(safe-area-inset-bottom));scrollbar-width:thin;scrollbar-color:#f3dc9bb3 #13210a38;
+  outline:none;user-select:none;-webkit-user-select:none;
+  transition:filter .33s;overflow-anchor:none;
+}
+.bc-body{
+  position:relative;width:min(95vw,164dvh,2120px);margin-inline:auto;
+  /* Original three-tier frame: 97% of the 87% reader area. Extend only its middle bay. */
+  --frame:min(84.39dvh,60vw,1195px);
+  container-type:inline-size;isolation:isolate;box-shadow:0 8px 10px #30140059,0 18px 66px #0a1003ba;
+  animation:bc-entry .55s cubic-bezier(.19,.83,.18,1) both;
+  font-family:var(--serif);background:#612b11;
+}
+@keyframes bc-entry{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+.bc-group{
+  --bay:calc(.281 * var(--frame));--crown:calc(.05 * var(--frame));--base:calc(.107 * var(--frame));
+  position:relative;
+}
+.bc-group:first-child{padding-top:var(--crown)}
+.bc-group:last-child{padding-bottom:var(--base)}
+.bc-group-0{--felt:#254d2f}
+.bc-group-1{--felt:#214848}
+.bc-group-2{--felt:#623125}
+.bc-row{height:var(--bay);position:relative}
+/* Use the original middle bay for every extension. The crown and plinth
+   are rendered only once, at the very ends of the cabinet. */
+.bc-row::before{
+  content:"";display:block;position:absolute;inset:-.4px 0;pointer-events:none;
+  background:var(--cabinet) center 48.7% / 100% 356.45% no-repeat;
+  filter:saturate(.83) brightness(.96);
+}
+.bc-group:first-child .bc-row:first-child::before{
+  top:calc(0px - var(--crown));background-position:center top;background-size:100% 285.15%;
+}
+.bc-group:last-child .bc-row:last-child::before{
+  bottom:calc(0px - var(--base));background-position:center bottom;background-size:100% 271.18%;
+}
+/* The painted board ends just below the book's slot. Keep the title on
+   that lip and place the start of the next illustration below it. */
+@media(min-width:701px){
+  .bc-row::before{top:calc(.0198 * var(--frame) - .4px);bottom:calc(-.0198 * var(--frame) - .4px)}
+}
+.night .bc-row::before{filter:saturate(.86) brightness(.76)}
+.bc-rail{position:absolute;top:0;bottom:0;left:7.35%;width:9.042%;z-index:2;pointer-events:none}
+.bc-group:first-child .bc-rail{top:var(--crown)}
+.bc-group:last-child .bc-rail{bottom:var(--base)}
+.bc-flag{position:sticky;top:0;height:calc(.23688 * var(--frame));filter:drop-shadow(3px 5px 4px #250e0399);color:#ffe2a0}
+.bc-flag>div{position:relative;overflow:hidden;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:13%;gap:6%;background:linear-gradient(180deg,#130d04ad,transparent 17%,transparent 82%,#210d0244),linear-gradient(90deg,#0006,#ffdf9045 2%,transparent 8%,transparent 89%,#ffffff14 95%,#0006),repeating-linear-gradient(85deg,transparent 0 2px,#ffdf9012 2px 3px),var(--felt);clip-path:polygon(0 0,100% 0,100% 100%,50% 89%,0 100%)}
+.bc-flag>div:before,.bc-flag>div:after{content:"";position:absolute;top:0;bottom:0;width:3%;border-inline:1px solid #e1bc728a}
+.bc-flag>div:before{left:5%}.bc-flag>div:after{right:5%}
+.bc-flag svg{width:35%;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bc-flag h2{font:600 clamp(14px,1.51cqw,32px)/1.35 var(--serif);color:#fff0c3;white-space:nowrap;flex:none;margin:0;letter-spacing:.04em}
+.bc-flag span{font:500 clamp(13px,1.12cqw,22px)/1.3 var(--serif);letter-spacing:.08em}
+.bc-line{
+  position:absolute;inset:0 7.35% calc(.029 * var(--frame)) 17.54335%;z-index:1;
+  display:grid;grid-template-columns:repeat(var(--columns),var(--size));grid-template-rows:100%;
+  justify-content:space-between;align-items:end;padding-inline:var(--pad,0);
+}
+.bc-volume{
+  position:relative;flex:none;display:block;
+  width:var(--size);height:var(--size);scroll-margin-block:3.25cqw;
+  touch-action:pan-y pinch-zoom;
+}
+.bc-volume:before{
+  content:"";position:absolute;inset:4% -1% -.5% -3%;border-radius:4%;
+  box-shadow:-3px 0 10px #1e060597,0 3px 3px #310c02bd;background:#26100399;filter:blur(2px);
+}
+.bc-volume:focus-visible{outline:2px solid #fff1a4;outline-offset:4px}
+.bc-solid{
+  position:absolute;display:block;inset:0;transform-origin:50% 100%;
+  transition:transform .3s cubic-bezier(.22,.75,.14,1);pointer-events:none;
+  box-shadow:-.25cqw .14cqw .1cqw #583620,.08cqw 0 .15cqw #3c1905;
+}
+.bc-face{display:block;position:absolute;inset:0;overflow:hidden;isolation:isolate;border-radius:2% 1.5% 1% 2%;backface-visibility:hidden;background:#e1ce9a}
+.bc-face img{display:block;max-width:none;position:absolute;pointer-events:none}
+.bc-face:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 1px 1px 1px #fff7c58a,inset 0 -1.5px 2px #2413006b,inset -1px 0 1px #7850295c;background:linear-gradient(118deg,#ffdb8538,transparent 30%,#ffb33412 80%,#723a0326),linear-gradient(90deg,#15090046,transparent 2%,#ffe47b12 3.3%,#26160733 4.4%,transparent 6%)}
+.bc-label{
+  position:absolute;top:calc(100% + min(.0335 * var(--frame), .048 * var(--frame) - .65em));left:50%;transform:translate(-50%,-50%);
+  width:max-content;white-space:nowrap;cursor:pointer;
+  font:600 clamp(14px,1.15cqw,23px)/1.3 var(--serif);letter-spacing:.02em;
+  text-shadow:0 1px 2px #3b1906;color:#fff8df;padding:0 .3em;border-radius:3px;
+  background:#522108dc;box-shadow:0 0 0 1px #f8d58196,0 1px 3px #511d0c63;
+}
+@media(hover:hover){
+  .bc-volume:hover .bc-solid{transform:translateY(-3.5%)}
+  .bc-volume:hover .bc-face{box-shadow:0 10px 12px #28120879,0 0 8px #ffe4a465}
+  .bc-volume:hover .bc-label{color:#fffbe8;background:#28411c}
+}
+.bc-volume:focus-visible .bc-solid{transform:translateY(-3%)}
+.bc-volume:active .bc-solid{transform:translateY(-1.5%)}
+.bc-reader .bc-space{filter:brightness(.44) blur(4px);pointer-events:none}
+.bc-desk{display:grid;place-items:center;pointer-events:auto;bottom:max(2dvh,env(safe-area-inset-bottom))}
+.bc-flight{position:fixed;pointer-events:none;z-index:6;box-shadow:0 11px 24px #13090478;transform-origin:center center}
+@media(max-width:1040px){
+ #shelfName small{display:none}
+ [data-view=library]:not(.bc-reader):not(.busy) #shelfName{left:43%}
+ .bc-flag h2{font-size:14px;letter-spacing:0}
+ .bc-flag>div{padding-bottom:16%;gap:5%}
+ .bc-label{letter-spacing:0;padding:0 .3em}
+}
+@media(max-aspect-ratio:5/4) and (min-width:701px){
+ .bc-body{width:97vw}
+}
+@media(max-height:550px) and (min-width:701px){
+ .bc-body{width:min(100vw,960px);--frame:min(60vw,475.3px)}
+}
+@media(min-width:701px) and (max-width:820px){
+ .bc-label{letter-spacing:-.03em;padding-inline:.2em;transform:translate(-50%,-50%) scaleX(.87)}
+ .bc-volume[data-id="rlhf"] .bc-label{transform:translate(-50%,-50%) scaleX(.77)}
+ .bc-flag>div{padding-bottom:12%;gap:4%}
+ .bc-flag h2{font-size:14px;letter-spacing:0;transform:scaleX(.89)}
+ .bc-flag span{font-size:13px}
+}
+@media(max-width:799px){
+ [data-view=library] header{gap:10px;top:max(14px,env(safe-area-inset-top));left:4vw;right:4vw}
+ [data-view=library]:not(.bc-reader):not(.busy) #shelfName{position:relative;left:auto;transform:none;font-size:clamp(16px,4.3vw,24px);letter-spacing:.05em}
+ [data-view=library] .tagBtn{font-size:14px;padding:0 10px;gap:4px}
+ [data-view=library] #read{top:max(62px,calc(57px + env(safe-area-inset-top)))}
+}
+@media(max-width:700px){
+  .bc-body{width:100%}
+  .bc-group{--bay:44.6cqw;--crown:6.45cqw;--base:12.1cqw;--size:30.65cqw}
+  .bc-group{isolation:isolate}
+  .bc-row::before{background-position:center 46.06%;background-size:100% 390.65%}
+  .bc-group:first-child .bc-row:first-child::before{background-size:100% 291.8%}
+  .bc-group:last-child .bc-row:last-child::before{background-size:100% 249.2%}
+  .bc-rail{left:9.9%;width:10.8%}
+  .bc-flag{height:37.5cqw}
+  .bc-flag>div{gap:4%;padding:0 0 32%}
+  .bc-flag svg{width:48%}
+  .bc-flag h2{font-size:clamp(14px,4.12cqw,22px);writing-mode:vertical-rl;letter-spacing:.05em}
+  .bc-flag span{font-size:clamp(13px,3.31cqw,18px);letter-spacing:0;white-space:nowrap}
+  .bc-line{inset:0 9% 6.65cqw 21.25%;padding-inline:2.8167cqw}
+  .bc-label{top:calc(100% + 4.35cqw);font-size:clamp(14px,3.52cqw,18px);letter-spacing:0;padding:0 .22em}
+}
+@media(max-width:380px){
+  [data-view=library] header{gap:5px}
+  [data-view=library] .tagBtn{padding:0 9px}
+  .bc-label{font-size:14px;padding-inline:.13em}
+  .bc-flag>div{gap:3%;padding-bottom:26%}
+  .bc-flag h2{letter-spacing:0}
+}
+@media(max-height:550px){
+ [data-view=library] header{top:5px}
+ [data-view=library] #read{top:51px}
+}
+@media(prefers-reduced-motion:reduce){
+ .bc-body,.bc-solid,.map-sheet *{animation:none!important;transition:none!important}
+}

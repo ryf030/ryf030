@@ -1,0 +1,179 @@
+:root {
+ --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+ --sans:"Helvetica Neue","Helvetica","PingFang SC","Microsoft YaHei",sans-serif;
+ --paper:#fffbe5;--edge:clamp(26px,4.15vw,96px);--bar:clamp(18px,3.6vh,52px)
+}
+*{box-sizing:border-box}
+html,body{height:100%;overscroll-behavior:none;overflow:hidden}
+body{margin:0;background:#183719;color:var(--paper);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{-webkit-tap-highlight-color:transparent;color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;margin:0;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #ffbb40;outline-offset:4px}
+[hidden]{display:none!important}
+#world,#view,#air,#vignette,#objects,#shade{position:absolute;inset:0;overflow:hidden}
+#world,header,footer{user-select:none;-webkit-user-select:none}
+#view,#objects button{touch-action:none}
+#view{outline:none;background:center/cover no-repeat;cursor:default}
+#view>canvas{display:block;width:100%;height:100%}
+#air,#objects,#vignette,#shade{pointer-events:none}
+#vignette{background:radial-gradient(ellipse at 52% 48%,transparent 58%,#0a240c38 108%)}
+#air{height:100%;width:100%}
+.icon{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;pointer-events:none;z-index:5;gap:18px}
+header{top:max(env(safe-area-inset-top),var(--bar));text-shadow:0 1px 8px #15240aad;justify-content:flex-end}
+footer{bottom:max(env(safe-area-inset-bottom),20px);right:max(18px,env(safe-area-inset-right));justify-content:flex-start;flex-direction:row-reverse;gap:7px}
+header button,footer button{pointer-events:auto;display:flex;align-items:center;justify-content:center;text-shadow:inherit;white-space:nowrap;transition:.22s}
+.tagBtn,#tools,#compassBtn{background:#112810a6;backdrop-filter:blur(9px);border:1px solid #fff7d873;color:#fffae1;border-radius:60px}
+#tools{display:flex;align-items:center;pointer-events:auto;padding:1px 3px;animation:tool-in .24s ease-out}
+#compassBtn{width:43px;height:43px;background:#102a158f;border-color:#fff8c394;box-shadow:0 2px 10px #1a280f39}
+#compassBtn svg{width:25px;height:25px;stroke-width:1.45;transition:transform .56s ease}
+#compassBtn[aria-expanded=true] svg{transform:rotate(90deg)}
+#compassBtn:hover,#compassBtn[aria-expanded=true]{background:#163a1dda;box-shadow:0 0 12px #ffffb538}
+@keyframes tool-in{from{opacity:0;transform:translateX(8px)}}
+.round,.tagBtn{height:42px}
+.round{width:42px}
+.round:hover,.tagBtn:hover{background:#faf6da38}
+.tagBtn{font:500 16px var(--serif);letter-spacing:.05em;gap:9px;padding:0 19px;backdrop-filter:blur(18px)}
+#back,body:not([data-view=room]) footer{display:none}
+.busy header,.busy footer,.busy .glint,.busy #light,body:not(.ready) #light,body:not(.ready) #objects,body:not(.ready) #cat{visibility:hidden;opacity:0}
+.busy #objects,.busy #cat{opacity:var(--arrival,0);transition:none}
+.busy #cat,.busy #objects button{pointer-events:none}
+.reading #light,.reading #cat,.reading #objects,body:not(.reading) header{display:none}
+#cat{position:absolute;top:0;left:0;overflow:visible;transform-origin:bottom center;display:block;filter:drop-shadow(0px 4px 3px #32150136)}
+#cat:hover{filter:drop-shadow(0 0 7px #fdea88)}
+#cat svg{display:block;overflow:visible}
+#cat:focus-visible{border-radius:65%}
+body.night #cat{filter:brightness(.88) saturate(1.25) drop-shadow(0 1px 6px #1408027d)}
+#objects{transition:opacity .45s}
+#objects button{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+#objects button:focus-visible{outline:2px solid #fff7bd;outline-offset:1px;border-radius:50%;box-shadow:0 0 20px #fff59e}
+#chime{overflow:visible;padding:0;filter:drop-shadow(2px 3px 2px #1d21066b)}
+#chime:hover{filter:drop-shadow(0 0 9px #fff795b3)}
+/* The brass pull lives outside the draggable camera surface. The braid
+   feeds through the upper edge as the handle follows a finger. */
+#light{
+  --length:calc(clamp(56px,10.6dvh,122px) + env(safe-area-inset-top));
+  --handle:clamp(34px,4.8dvh,44px);
+  position:absolute;top:0;right:calc(clamp(8px,3vw,64px) + env(safe-area-inset-right));
+  width:58px;height:calc(var(--length) + var(--handle)*1.55 + 6px);z-index:3;
+  touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;outline:none;transform-origin:50% 0;
+}
+@keyframes pendulum{from{rotate:-1.5deg}to{rotate:1.5deg}}
+#light:active{cursor:grabbing}
+#light:active .cord-drop{animation-play-state:paused}
+#light .cord-drop{
+  animation:pendulum 3.9s ease-in-out infinite alternate;
+  position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;
+  padding-top:var(--length);transform-origin:50% 0;pointer-events:none;
+  filter:drop-shadow(1px 2px 2px #1c180dc9);
+}
+#light .braid{
+  position:absolute;top:-90px;height:calc(96px + var(--length));width:5px;border-inline:1px solid #543413;
+  background:repeating-linear-gradient(126deg,#a26a27 0 1.1px,#ffe7a2 1.45px 3px,#d59a43 3.5px 4px);
+  box-shadow:inset 1px 0 #fff8cb68,1px 0 #fff7bf6e
+}
+#light svg{display:block;width:var(--handle);height:auto;overflow:visible;transition:filter .35s}
+#light .sunrise,.night #light .starlight{display:none}
+.night #light .enamel{fill:url(#honey)}
+.night #light .sunrise{display:block}
+.night #light svg{filter:drop-shadow(0 0 9px #ffb6419c)}
+#light:is(:hover,:focus-visible,:active) svg{filter:drop-shadow(0 0 4px #fffdc7) drop-shadow(0 0 11px #ffc238b0)}
+#light:focus-visible svg{outline:2px solid #fff5b6;outline-offset:2px;border-radius:46%}
+@media(max-width:600px),(max-height:520px){
+  #light{--length:calc(clamp(34px,7dvh,63px) + env(safe-area-inset-top));--handle:34px}
+}
+/* Only the luminous medallions are entrances. Their halos never take clicks. */
+#objects .glint{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  color:#fffce4;isolation:isolate;z-index:3;
+  --rim:rgba(255,246,184,.94);
+}
+.glint::before,.glint::after{
+  content:"";position:absolute;border-radius:inherit;pointer-events:none;z-index:-1
+}
+.glint::before{
+  inset:3px;border:1.5px solid var(--rim);
+  background:radial-gradient(ellipse at 30% 15%,#63733ced,#263d20ec 64%,#1e301bee);
+  box-shadow:0 0 0 1px #75500c9e,0 0 9px 2px #fff6c4cf,0 0 24px 4px #ffc63880,inset 0 0 0 2px #f9d87843,0 4px 9px #452c0c8f;
+  transition:transform .2s,filter .2s
+}
+.glint::after{
+  inset:1px;border:1px solid #fffbcd;
+  box-shadow:0 0 7px #fff698ab,inset 0 0 5px #ffe4798c;
+  animation:beacon 2.65s ease-out infinite
+}
+.glint svg{width:22px;height:22px;stroke-width:1.7;pointer-events:none;filter:drop-shadow(0 1px 1px #1d2d17);transition:transform .25s}
+#enter.glint::before{inset:0}
+#enter.glint svg{width:25px;height:25px}
+#wall:after{animation-delay:-1s}
+#writing:after{animation-delay:-1.8s}
+.glint:is(.hover,:focus-visible,:hover)::before{transform:scale(1.13);filter:brightness(1.23)}
+.glint:is(.hover,:focus-visible,:hover) svg{transform:scale(1.095)}
+.glint.edge::before{inset:4px}
+.glint.edge svg{width:20px;height:20px}
+@keyframes beacon{0%{transform:scale(.87);opacity:0}15%{opacity:.93}82%,100%{transform:scale(1.54);opacity:0}}
+
+/* Seat and shoe shadows belong to the bench and floor. The two poses
+   have slightly different margins on the shared transparent sheet. */
+#yifan{overflow:visible;z-index:2}
+#yifan::before,#yifan::after{
+  content:"";position:absolute;pointer-events:none;border-radius:50%;
+  background:radial-gradient(ellipse,#2c180cb3,transparent 70%)
+}
+#yifan::before{width:75%;height:6%;top:64.7%;left:0}
+#yifan::after{width:79%;height:7%;top:92%;left:34%;transform:skewX(-35deg);opacity:.84}
+.reader,.calling i{
+  display:block;aspect-ratio:1/2;background:var(--figure) 17.5% 50% / 300% 100% no-repeat;
+  pointer-events:none;filter:drop-shadow(.5px 1px 1.1px #3b230b7d)
+}
+#yifan .reader{
+  position:absolute;inset:0;z-index:1;transform-origin:45% 68%;
+  animation:read-book 6s ease-in-out infinite
+}
+#yifan:is(:hover,:focus-visible) .reader{filter:drop-shadow(0 0 5px #fff0aa)}
+#yifan.hello .reader{background-position:80.55% 50%;animation:salute 1.55s ease-out both}
+.night #yifan .reader{filter:drop-shadow(1px 2px 2px #120d03a6) brightness(.89) sepia(.21)}
+@keyframes read-book{0%,100%{transform:rotate(-.45deg)}50%{transform:rotate(.4deg) scaleY(1.006)}}
+@keyframes salute{0%{transform:scaleY(.99)}18%{transform:rotate(-1.5deg)}36%,70%{transform:rotate(1deg)}52%{transform:rotate(-1deg)}100%{transform:rotate(0)}}
+#greeting{position:absolute;white-space:nowrap;background:#fff6d8;color:#244322;font:600 clamp(16px,1.3vw,24px)/1.55 var(--serif);padding:.5em 1em;border-radius:18px;box-shadow:0 4px 13px #18290857;z-index:4;transform-origin:bottom center;animation:open-case .27s ease-out}
+#greeting:before{content:"";position:absolute;top:calc(100% - 1px);left:var(--tail,50%);border:9px solid transparent;border-top-color:#fff6d8;transform:translateX(-50%)}
+#greeting.below:before{bottom:calc(100% - 1px);top:auto;rotate:180deg;transform:translateX(50%)}
+#foot{position:absolute;pointer-events:none;width:57px;height:17px;border:2px solid #fff9dc;border-radius:50%;box-shadow:0 0 10px #ffffcf60,inset 0 0 10px #ffffcf60;top:0;left:0;margin:-8px 0 0 -28px;display:none}
+#foot.step{animation:walk .7s}
+@keyframes walk{0%{scale:.68}100%{scale:1.5}}
+#shade{background:#14230c52;opacity:0;transition:opacity .52s}
+.reading #shade{opacity:1;backdrop-filter:blur(2px)}
+[data-view=projects] #shade{background:#6733032b;backdrop-filter:blur(1.5px)}
+#read{position:absolute;top:10%;left:0;width:100%;height:88%;animation:open-case .5s cubic-bezier(.22,.8,.28,1)}
+@keyframes open-case{from{opacity:0;transform:translateY(8px) scale(.89)}}
+.reading #back{display:flex;background:#20370fed;border-color:#fffcdaa1;margin-left:auto}
+.busy #view{cursor:default!important}
+dialog{background:#fffae5;color:#1b3517;border:0;padding:clamp(26px,5vw,46px);border-radius:6px;box-shadow:0 23px 94px #070d0085;max-width:min(89vw,455px);font:500 17px/1.8 var(--serif)}
+dialog[open]{animation:open-case .33s}
+dialog::backdrop{background:#0f200978;backdrop-filter:blur(8px)}
+dialog #dismiss{position:absolute;right:10px;top:10px;display:grid;place-items:center}
+dialog .round:hover{background:#25471a1a}
+dialog h2{font:600 2rem/1.28 var(--serif);margin:.4em 0}
+dialog p{margin:14px 0 0}
+.calling{display:flex;align-items:center;gap:8px}
+.calling i{background-position:80.55% 50%;flex:none;width:clamp(52px,16vw,68px);margin:-12px 4px 0 -4px}
+.calling h2{font-size:clamp(1.28rem,4.8vw,1.65rem)}
+#pop{border:6px solid #214732;background:linear-gradient(135deg,#fff5ce,#fffbea 51%,#f7e8ba);outline:1px solid #ae8e53;outline-offset:-9px}
+#address{padding-top:6px}
+.addr{display:flex;gap:10px;margin:1.3em 0 .25em;padding:11px 15px;background:#55661c18;align-items:center;justify-content:space-between}
+.addr a{font:500 16px var(--sans);text-decoration:none}
+.addr button{display:grid;place-items:center;min-width:30px;min-height:32px}
+#status{position:absolute;font:14px var(--sans);color:#48631c}
+@media(max-width:760px),(max-height:470px){
+ :root{--bar:17px;--edge:5vw}
+ .round{width:38px}.tagBtn{font-size:15px;padding:0 14px;height:38px;gap:4px}
+ #read{top:calc(58px + env(safe-area-inset-top));height:calc(100% - 63px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ footer{bottom:max(14px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right))}
+ #tools button{height:40px;width:40px}
+ .addr{padding:7px 9px}.addr a{font-size:15px}
+}
+@media(max-width:345px){footer{gap:4px}.round{width:35px}.tagBtn{padding:0 10px}.addr a{font-size:14px}#pop{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+body.still #reset{display:none}
+body.still #view{transition:opacity .4s}
